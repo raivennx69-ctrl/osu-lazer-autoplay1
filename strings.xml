@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">osu! AutoPlay prototype</string>
+    <string name="service_description">Sends timed touch gestures for a locally selected osu!standard beatmap.</string>
+</resources>
