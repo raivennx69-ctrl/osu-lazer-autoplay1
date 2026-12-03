@@ -25,10 +25,7 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Prepare project structure
+      - name: Prepare project
         run: |
           mkdir -p app/src/main/java/dev/example/osuautoplay
           mkdir -p app/src/main/res/xml
@@ -40,6 +37,8 @@ jobs:
           mv AutoPlayAccessibilityService.kt app/src/main/java/dev/example/osuautoplay/
           mv accessibility_service_config.xml app/src/main/res/xml/
           mv strings.xml app/src/main/res/values/
+
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
 
           cat > app/build.gradle.kts <<'EOF'
           plugins {
